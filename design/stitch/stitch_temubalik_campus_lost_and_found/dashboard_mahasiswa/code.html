@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Mahasiswa — TemuBalik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14213D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#0D1B36',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'background': '#F7F9FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container': '#F0F4FA',
+        'on-surface-container': '#172033',
+        'muted': '#687386',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#005320',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#653E00',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Student Sidebar -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-primary text-on-primary min-h-[1024px] shrink-0 justify-between p-5 border-r border-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-8">
+      <a href="../landing-page/Beranda.html" class="flex items-center gap-2.5 px-2">
+        <span class="w-9 h-9 rounded bg-secondary text-on-secondary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">find_in_page</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg">TemuBalik</span>
+      </a>
+
+      <nav class="flex flex-col gap-1.5" aria-label="Menu Mahasiswa">
+        <a href="DashboardMahasiswa.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Overview</span>
+        </a>
+        <a href="../create-report/BuatLaporan.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+          <span data-design-text-token="label-lg">Buat Laporan</span>
+        </a>
+        <a href="../report-listing/DaftarBarang.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-lg">Laporan Saya</span>
+        </a>
+        <a href="../claim-submission/AjukanKlaim.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+          <span data-design-text-token="label-lg">Klaim Saya</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg">Profil</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-primary-container/20 flex flex-col gap-3">
+      <div class="px-2 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary font-label text-label-md inline-flex items-center justify-center shrink-0">NP</span>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary truncate">Nadya Putri</p>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-container tabular-nums">2306214098</p>
+        </div>
+      </div>
+      <a href="../auth-login/Masuk.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Selamat datang kembali, Nadya Putri</h1>
+        <p data-design-text-token="body-sm" class="text-body-sm text-muted">Pantau laporan barang hilang, temuan, dan status klaim Anda di sini.</p>
+      </div>
+      <a href="../create-report/BuatLaporan.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-lg">Buat Laporan Baru</span>
+      </a>
+    </header>
+
+    <main class="p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto">
+      <!-- Summary Metrics -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Total Laporan Saya</span>
+            <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">6</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Menunggu Verifikasi</span>
+            <span class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hourglass_top</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">2</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Klaim Aktif</span>
+            <span class="w-9 h-9 rounded-md bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_turned_in</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">1</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Berhasil Ditemukan</span>
+            <span class="w-9 h-9 rounded-md bg-success-container text-on-success-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            </span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">3</p>
+        </article>
+      </section>
+
+      <!-- Recent Reports Table -->
+      <section class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-4">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">Laporan Terbaru Saya</h2>
+          <a href="../report-listing/DaftarBarang.html" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary hover:text-primary">Jelajahi Semua Barang</a>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Nama Barang</span></th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Jenis Laporan</span></th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Tanggal Pengajuan</span></th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Status</span></th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-container text-right"><span data-design-text-token="label-md">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-body-md text-on-surface font-medium"><span data-design-text-token="body-md">Laptop Asus Vivobook 14</span></td>
+                  <td class="px-5 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Barang Hilang</span></td>
+                  <td class="px-5 py-4 text-body-md text-muted tabular-nums"><span data-design-text-token="body-md">27 Des 2026</span></td>
+                  <td class="px-5 py-4">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Menunggu Verifikasi</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <a href="../report-detail/DetailBarang.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Detail</a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-body-md text-on-surface font-medium"><span data-design-text-token="body-md">Kalkulator Ilmiah Casio fx-991ID</span></td>
+                  <td class="px-5 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Barang Temuan</span></td>
+                  <td class="px-5 py-4 text-body-md text-muted tabular-nums"><span data-design-text-token="body-md">24 Des 2026</span></td>
+                  <td class="px-5 py-4">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Terverifikasi</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <a href="../report-detail/DetailBarang.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Detail</a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-body-md text-on-surface font-medium"><span data-design-text-token="body-md">Earbuds TWS Putih</span></td>
+                  <td class="px-5 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Barang Hilang</span></td>
+                  <td class="px-5 py-4 text-body-md text-muted tabular-nums"><span data-design-text-token="body-md">19 Des 2026</span></td>
+                  <td class="px-5 py-4">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Selesai Dikembalikan</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <a href="../report-detail/DetailBarang.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Detail</a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-body-md text-on-surface font-medium"><span data-design-text-token="body-md">Dompet Kulit Cokelat</span></td>
+                  <td class="px-5 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Barang Hilang</span></td>
+                  <td class="px-5 py-4 text-body-md text-muted tabular-nums"><span data-design-text-token="body-md">12 Des 2026</span></td>
+                  <td class="px-5 py-4">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Ditolak</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <a href="../report-detail/DetailBarang.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Detail</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

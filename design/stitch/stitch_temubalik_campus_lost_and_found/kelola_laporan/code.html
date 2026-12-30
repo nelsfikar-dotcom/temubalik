@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Laporan — TemuBalik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14213D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#0D1B36',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'background': '#F7F9FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container': '#F0F4FA',
+        'on-surface-container': '#172033',
+        'muted': '#687386',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#005320',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#653E00',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Sidebar (matches DashboardAdmin shell) -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-primary text-on-primary min-h-[1024px] shrink-0 justify-between p-5 border-r border-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-8">
+      <a href="../landing-page/Beranda.html" class="flex items-center gap-2.5 px-2">
+        <span class="w-9 h-9 rounded bg-secondary text-on-secondary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </span>
+        <div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg block leading-tight">TemuBalik</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Panel Admin</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-1.5" aria-label="Menu Admin">
+        <a href="../admin-dashboard/DashboardAdmin.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="KelolaLaporan.html" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory</span>
+            <span data-design-text-token="label-lg">Kelola Laporan</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-warning text-on-warning font-label text-label-sm tabular-nums">14</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span data-design-text-token="label-lg">Kelola Kategori</span>
+        </a>
+        <a href="../admin-claims/KelolaKlaim.html" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Kelola Klaim</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">5</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg">Data Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-primary-container/20 flex flex-col gap-3">
+      <div class="px-2 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary font-label text-label-md inline-flex items-center justify-center shrink-0">AD</span>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary truncate">Budi Santoso</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-primary-container truncate">Admin Kemahasiswaan</p>
+        </div>
+      </div>
+      <a href="../auth-login/Masuk.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Kelola Laporan Barang</h1>
+        <p data-design-text-token="body-sm" class="text-body-sm text-muted">Verifikasi atau tolak laporan barang hilang dan temuan sebelum dipublikasikan ke katalog.</p>
+      </div>
+    </header>
+
+    <main class="p-6 lg:p-8 flex flex-col gap-6 max-w-7xl w-full mx-auto">
+      <!-- Filter Toolbar -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-center">
+        <div class="lg:col-span-5 relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Cari ID laporan, nama barang, atau pelapor..." class="w-full pl-10 pr-3.5 py-2 rounded bg-surface border border-outline text-body-md text-on-surface placeholder:text-muted focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="lg:col-span-3">
+          <select class="w-full px-3.5 py-2 rounded bg-surface border border-outline text-body-md text-on-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value>Semua Jenis</option>
+            <option value="hilang">Barang Hilang</option>
+            <option value="temuan">Barang Temuan</option>
+          </select>
+        </div>
+        <div class="lg:col-span-4">
+          <select class="w-full px-3.5 py-2 rounded bg-surface border border-outline text-body-md text-on-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value>Semua Status</option>
+            <option value="pending">Menunggu Verifikasi</option>
+            <option value="verified">Terverifikasi</option>
+            <option value="rejected">Ditolak</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Management Table -->
+      <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">ID Laporan</span></th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Nama Barang</span></th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Pelapor</span></th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Kategori</span></th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Jenis</span></th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Tanggal</span></th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-container"><span data-design-text-token="label-md">Status</span></th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-container text-right"><span data-design-text-token="label-md">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-4 py-4 font-mono text-mono-md text-muted tabular-nums"><span data-design-text-token="mono-md">#TB-2026-092</span></td>
+                <td class="px-4 py-4 text-body-md text-on-surface font-medium"><span data-design-text-token="body-md">Laptop Asus Vivobook 14</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Nadya Putri</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Elektronik</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Barang Hilang</span></td>
+                <td class="px-4 py-4 text-body-md text-muted tabular-nums"><span data-design-text-token="body-md">28 Des 2026</span></td>
+                <td class="px-4 py-4">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Menunggu</span>
+                  </span>
+                </td>
+                <td class="px-4 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../report-detail/DetailBarang.html" class="px-2.5 py-1 rounded border border-outline bg-surface text-primary font-label text-label-sm hover:bg-surface-container">Lihat</a>
+                    <button type="button" onclick="document.getElementById(&#39;confirm-dialog&#39;).hidden=false" class="px-2.5 py-1 rounded bg-success-container text-on-success-container font-label text-label-sm hover:opacity-90 cursor-pointer">Verifikasi</button>
+                    <button type="button" onclick="document.getElementById(&#39;confirm-dialog&#39;).hidden=false" class="px-2.5 py-1 rounded bg-danger-container text-on-danger-container font-label text-label-sm hover:opacity-90 cursor-pointer">Tolak</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-4 py-4 font-mono text-mono-md text-muted tabular-nums"><span data-design-text-token="mono-md">#TB-2026-091</span></td>
+                <td class="px-4 py-4 text-body-md text-on-surface font-medium"><span data-design-text-token="body-md">Tumbler Corkcicle Hitam</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Raka Pratama</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Aksesoris</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Barang Temuan</span></td>
+                <td class="px-4 py-4 text-body-md text-muted tabular-nums"><span data-design-text-token="body-md">28 Des 2026</span></td>
+                <td class="px-4 py-4">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Terverifikasi</span>
+                  </span>
+                </td>
+                <td class="px-4 py-4 text-right whitespace-nowrap">
+                  <a href="../report-detail/DetailBarang.html" class="px-2.5 py-1 rounded border border-outline bg-surface text-primary font-label text-label-sm hover:bg-surface-container">Lihat</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-4 py-4 font-mono text-mono-md text-muted tabular-nums"><span data-design-text-token="mono-md">#TB-2026-089</span></td>
+                <td class="px-4 py-4 text-body-md text-on-surface font-medium"><span data-design-text-token="body-md">Kunci Motor &amp; Lanyard Biru</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Dimas Wijaya</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Kunci &amp; Kartu</span></td>
+                <td class="px-4 py-4 text-body-md text-muted"><span data-design-text-token="body-md">Barang Temuan</span></td>
+                <td class="px-4 py-4 text-body-md text-muted tabular-nums"><span data-design-text-token="body-md">26 Des 2026</span></td>
+                <td class="px-4 py-4">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Terverifikasi</span>
+                  </span>
+                </td>
+                <td class="px-4 py-4 text-right whitespace-nowrap">
+                  <a href="../report-detail/DetailBarang.html" class="px-2.5 py-1 rounded border border-outline bg-surface text-primary font-label text-label-sm hover:bg-surface-container">Lihat</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="px-5 py-3.5 border-t border-outline-variant bg-background flex flex-wrap items-center justify-between gap-4">
+          <span data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">Menampilkan 1–3 dari 14 laporan</span>
+          <div class="flex items-center gap-2">
+            <button type="button" disabled class="px-3 py-1.5 rounded border border-outline-variant bg-surface text-muted font-label text-label-sm opacity-60 cursor-not-allowed">Sebelumnya</button>
+            <button type="button" class="px-3 py-1.5 rounded bg-secondary text-on-secondary font-label text-label-sm tabular-nums">1</button>
+            <button type="button" class="px-3 py-1.5 rounded border border-outline bg-surface text-primary font-label text-label-sm hover:bg-surface-container tabular-nums">2</button>
+            <button type="button" class="px-3 py-1.5 rounded border border-outline bg-surface text-primary font-label text-label-sm hover:bg-surface-container">Berikutnya</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div id="confirm-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title" class="fixed inset-0 z-50 bg-primary/50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline-variant rounded-lg max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
+      <h2 id="dialog-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">Konfirmasi Verifikasi Laporan</h2>
+      <p data-design-text-token="body-md" class="text-body-md text-muted">Apakah Anda yakin ingin memverifikasi laporan #TB-2026-092 agar tampil di katalog publik TemuBalik?</p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="document.getElementById(&#39;confirm-dialog&#39;).hidden=true" class="px-4 py-2 rounded border border-outline bg-surface text-primary font-label text-label-lg hover:bg-surface-container cursor-pointer">Batal</button>
+        <button type="button" onclick="document.getElementById(&#39;confirm-dialog&#39;).hidden=true" class="px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary cursor-pointer">Ya, Verifikasi</button>
+      </div>
+    </div>
+  </div>
+
+
+
+</body></html>

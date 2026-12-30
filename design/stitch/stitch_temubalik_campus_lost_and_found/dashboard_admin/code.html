@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — TemuBalik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14213D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#0D1B36',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'background': '#F7F9FC',
+        'on-background': '#172033',
+        'surface': '#FFFFFF',
+        'on-surface': '#172033',
+        'surface-container': '#F0F4FA',
+        'on-surface-container': '#172033',
+        'muted': '#687386',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#005320',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#653E00',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Sidebar -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 bg-primary text-on-primary min-h-[1024px] shrink-0 justify-between p-5 border-r border-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-8">
+      <a href="../landing-page/Beranda.html" class="flex items-center gap-2.5 px-2">
+        <span class="w-9 h-9 rounded bg-secondary text-on-secondary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </span>
+        <div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg block leading-tight">TemuBalik</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Panel Admin</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-1.5" aria-label="Menu Admin">
+        <a href="DashboardAdmin.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="../admin-reports/KelolaLaporan.html" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory</span>
+            <span data-design-text-token="label-lg">Kelola Laporan</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-warning text-on-warning font-label text-label-sm tabular-nums">14</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span data-design-text-token="label-lg">Kelola Kategori</span>
+        </a>
+        <a href="../admin-claims/KelolaKlaim.html" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Kelola Klaim</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">5</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg">Data Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-primary-container/20 flex flex-col gap-3">
+      <div class="px-2 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary font-label text-label-md inline-flex items-center justify-center shrink-0">AD</span>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary truncate">Budi Santoso</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-primary-container truncate">Admin Kemahasiswaan</p>
+        </div>
+      </div>
+      <a href="../auth-login/Masuk.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Dashboard Administrator</h1>
+        <p data-design-text-token="body-sm" class="text-body-sm text-muted">Ringkasan operasional laporan barang hilang, temuan, dan verifikasi klaim kampus.</p>
+      </div>
+      <span data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">Pembaruan: 28 Des 2026, 15.00 WIB</span>
+    </header>
+
+    <main class="p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto">
+      <!-- 5 KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Total Laporan</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">1.284</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Menunggu Verifikasi</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">14</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Terverifikasi</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">1.198</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Ditolak</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">72</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Klaim Berhasil</span>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">769</p>
+        </article>
+      </section>
+
+      <!-- Overview & Status Distribution -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Status Distribution Visualization -->
+        <article class="lg:col-span-7 bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">Distribusi Status Laporan</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-muted">Proporsi status seluruh laporan yang masuk ke sistem</p>
+            </div>
+            <a href="../admin-reports/KelolaLaporan.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Kelola Laporan</a>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Terverifikasi (Selesai &amp; Aktif)</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-muted tabular-nums">93.3% (1.198)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-success rounded-full" style="width: 93.3%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ditolak / Duplikat</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-muted tabular-nums">5.6% (72)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-danger rounded-full" style="width: 5.6%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Menunggu Verifikasi</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-muted tabular-nums">1.1% (14)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-warning rounded-full" style="width: 4%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant">
+            <div class="bg-background rounded-md p-4 border border-outline-variant">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-muted">Ringkasan Laporan</p>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums mt-1">64% Temuan • 36% Hilang</p>
+            </div>
+            <div class="bg-background rounded-md p-4 border border-outline-variant">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-muted">Ringkasan Klaim</p>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums mt-1">5 Menunggu • 769 Disetujui</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recent Activity -->
+        <article class="lg:col-span-5 bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">Aktivitas Terbaru</h2>
+            <a href="../admin-claims/KelolaKlaim.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Klaim</a>
+          </div>
+
+          <ul class="divide-y divide-outline-variant flex flex-col">
+            <li class="py-3 flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-warning mt-1.5 shrink-0"></span>
+              <div class="flex-1 min-w-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface font-medium">Laporan baru: Tumbler Corkcicle Hitam</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Dilaporkan oleh Raka Pratama • 15 menit lalu</p>
+              </div>
+            </li>
+            <li class="py-3 flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary mt-1.5 shrink-0"></span>
+              <div class="flex-1 min-w-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface font-medium">Pengajuan klaim #KLM-2026-041</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Oleh Nadya Putri • 42 menit lalu</p>
+              </div>
+            </li>
+            <li class="py-3 flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success mt-1.5 shrink-0"></span>
+              <div class="flex-1 min-w-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface font-medium">Klaim disetujui: Earbuds TWS Putih</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Diverifikasi Admin Budi • 2 jam lalu</p>
+              </div>
+            </li>
+            <li class="py-3 flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-danger mt-1.5 shrink-0"></span>
+              <div class="flex-1 min-w-0">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface font-medium">Laporan #TB-2026-082 ditolak</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Foto buram &amp; duplikat • 4 jam lalu</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>
