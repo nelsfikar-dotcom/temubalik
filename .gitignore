@@ -1,0 +1,9 @@
+# User-uploaded report photos
+uploads/*
+!uploads/.htaccess
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
