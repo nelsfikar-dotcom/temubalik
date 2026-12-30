@@ -17,5 +17,5 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
-    exit('Koneksi database gagal. Periksa config/database.php dan pastikan MySQL aktif.');
+    exit('Koneksi database gagal: ' . $e->getMessage());
 }
