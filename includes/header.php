@@ -129,22 +129,46 @@ tailwind.config = {
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
     <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
-      <a class="<?= $currentPage === 'index.php' && $currentJenis === '' ? 'active' : '' ?>" href="index.php">Beranda</a>
-      <a class="<?= $currentPage === 'index.php' && $currentJenis === 'hilang' ? 'active' : '' ?>" href="index.php?jenis=hilang">Barang Hilang</a>
-      <a class="<?= $currentPage === 'index.php' && $currentJenis === 'ditemukan' ? 'active' : '' ?>" href="index.php?jenis=ditemukan">Barang Temuan</a>
+      <a class="<?= $currentPage === 'index.php' && $currentJenis === '' ? 'active' : '' ?>" href="index.php" title="Beranda" aria-label="Beranda">
+        <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg></span>
+        <span class="nav-label">Beranda</span>
+      </a>
+      <a class="<?= $currentPage === 'index.php' && $currentJenis === 'hilang' ? 'active' : '' ?>" href="index.php?jenis=hilang" title="Barang Hilang" aria-label="Barang Hilang">
+        <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3"/><path d="M11 14h.01"/></svg></span>
+        <span class="nav-label">Barang Hilang</span>
+      </a>
+      <a class="<?= $currentPage === 'index.php' && $currentJenis === 'ditemukan' ? 'active' : '' ?>" href="index.php?jenis=ditemukan" title="Barang Temuan" aria-label="Barang Temuan">
+        <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="nav-label">Barang Temuan</span>
+      </a>
       <?php if ($me): ?>
-        <a class="<?= $currentPage === 'dashboard.php' ? 'active' : '' ?>" href="dashboard.php">Dashboard</a>
+        <a class="<?= $currentPage === 'dashboard.php' ? 'active' : '' ?>" href="dashboard.php" title="Dashboard" aria-label="Dashboard">
+          <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+          <span class="nav-label">Dashboard</span>
+        </a>
         <?php if ($me['role'] === 'admin'): ?>
-          <a class="<?= $currentPage === 'admin.php' ? 'active' : '' ?>" href="admin.php">Panel Admin</a>
+          <a class="<?= $currentPage === 'admin.php' ? 'active' : '' ?>" href="admin.php" title="Panel Admin" aria-label="Panel Admin">
+            <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span class="nav-label">Panel Admin</span>
+          </a>
         <?php endif; ?>
-        <span class="nav-user-pill" title="<?= e($me['email']) ?>">
+        <a class="nav-user-pill" href="profile.php" title="<?= e($me['email']) ?>" aria-label="Akun">
           <span class="avatar-dot"><?= e($initial ?: 'U') ?></span>
-          <span><?= e(explode(' ', trim($me['nama']))[0]) ?></span>
-        </span>
-        <a class="nav-cta" href="report_create.php">+ Buat Laporan</a>
-        <a class="nav-muted" href="logout.php">Keluar</a>
+          <span class="nav-label"><?= e(explode(' ', trim($me['nama']))[0]) ?></span>
+        </a>
+        <a class="nav-cta" href="report_create.php" title="Buat Laporan" aria-label="Buat Laporan">
+          <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="nav-label">+ Buat Laporan</span>
+        </a>
+        <a class="nav-muted" href="logout.php" title="Keluar" aria-label="Keluar">
+          <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+          <span class="nav-label">Keluar</span>
+        </a>
       <?php else: ?>
-        <a class="<?= $currentPage === 'login.php' ? 'active' : '' ?>" href="login.php">Masuk</a>
+        <a class="<?= $currentPage === 'login.php' ? 'active' : '' ?>" href="login.php" title="Masuk" aria-label="Masuk">
+          <span class="nav-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></span>
+          <span class="nav-label">Masuk</span>
+        </a>
         <a class="nav-cta" href="register.php">Daftar</a>
       <?php endif; ?>
     </nav>
