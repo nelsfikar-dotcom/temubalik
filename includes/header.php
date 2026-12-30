@@ -19,6 +19,25 @@ $isAdmin = $me && $me['role'] === 'admin';
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=<?= (int) filemtime(__DIR__ . '/../assets/style.css') ?>">
+<?php if ($currentPage === 'admin.php'): ?>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  corePlugins: { preflight: false },
+  theme: {
+    extend: {
+      colors: {
+        navy: '#14213D',
+        royal: '#2563EB',
+        canvas: '#F7F9FC',
+        ink: '#172033',
+        muted: '#687386'
+      }
+    }
+  }
+}
+</script>
+<?php endif; ?>
 </head>
 <body class="<?= $workspacePage ? 'workspace-page' : ($authPage ? 'auth-page ' . ($currentPage === 'register.php' ? 'auth-register' : 'auth-login') : 'public-page') ?>">
 <?php if ($workspacePage): ?>

@@ -67,15 +67,21 @@ require 'includes/header.php';
     </div>
     <div class="card stat">
         <div><span class="stat-label">Menunggu Verifikasi</span><strong><?= (int) $myPendingReports ?></strong></div>
-        <span class="stat-icon amber" aria-hidden="true">&#9203;</span>
+        <span class="stat-icon amber" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
     </div>
     <div class="card stat">
         <div><span class="stat-label">Klaim Aktif</span><strong><?= (int) $myActiveClaims ?></strong></div>
-        <span class="stat-icon blue" aria-hidden="true">&#9745;</span>
+        <span class="stat-icon blue" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
     </div>
     <div class="card stat">
         <div><span class="stat-label">Berhasil Ditemukan</span><strong><?= (int) $myReturnedReports ?></strong></div>
-        <span class="stat-icon green" aria-hidden="true">&#10003;</span>
+        <span class="stat-icon green" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
     </div>
 </div>
 
@@ -121,7 +127,10 @@ require 'includes/header.php';
             <?php endforeach; ?>
             <?php if (!$reports): ?>
                 <tr>
-                    <td colspan="4" class="muted" style="text-align:center;padding:28px;">Anda belum membuat laporan apa pun.</td>
+                    <td colspan="4" class="muted" style="text-align:center;padding:28px;">
+                        Anda belum membuat laporan apa pun.
+                        <div style="margin-top:10px;"><a class="btn btn-sm" href="report_create.php">+ Buat Laporan Pertama</a></div>
+                    </td>
                 </tr>
             <?php endif; ?>
         </tbody>
@@ -164,7 +173,10 @@ require 'includes/header.php';
             <?php endforeach; ?>
             <?php if (!$claims): ?>
                 <tr>
-                    <td colspan="5" class="muted" style="text-align:center;padding:28px;">Anda belum mengajukan klaim barang.</td>
+                    <td colspan="5" class="muted" style="text-align:center;padding:28px;">
+                        Anda belum mengajukan klaim barang.
+                        <div style="margin-top:10px;"><a class="btn-outline btn-sm" href="index.php?jenis=ditemukan#laporan">Jelajahi Barang Temuan</a></div>
+                    </td>
                 </tr>
             <?php endif; ?>
         </tbody>

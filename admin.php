@@ -185,90 +185,123 @@ if ($adminSection === 'pengguna') {
 }
 require 'includes/header.php';
 ?>
-<?php if ($adminSection === 'dashboard'): ?><div class="page-header">
+<?php if ($adminSection === 'dashboard'): ?>
+<div class="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
     <div>
-        <h1>Panel Admin</h1>
-        <p>Verifikasi laporan masuk dan tinjau pengajuan klaim barang.</p>
+        <h1 class="text-2xl font-bold tracking-tight text-navy m-0">Panel Admin</h1>
+        <p class="text-sm text-muted mt-1 mb-0">Verifikasi laporan masuk dan tinjau pengajuan klaim barang.</p>
+    </div>
+    <div class="mt-3 sm:mt-0 flex items-center gap-2">
+        <a href="admin.php?bagian=laporan" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-slate-50 transition-colors">Kelola Laporan</a>
+        <a href="admin.php?bagian=klaim" class="inline-flex items-center justify-center rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors">Tinjau Klaim</a>
     </div>
 </div>
 
-<div class="stats dashboard-admin-stats">
+<?php
+$statSubtitles = [
+    'total' => 'Semua laporan masuk',
+    'menunggu' => 'Perlu verifikasi admin',
+    'terverifikasi' => 'Tayang di halaman publik',
+    'ditolak' => 'Tidak memenuhi syarat',
+    'klaim_berhasil' => 'Barang telah disetujui',
+];
+$statIconBg = [
+    'total' => 'bg-slate-100 text-navy',
+    'menunggu' => 'bg-amber-50 text-amber-600',
+    'terverifikasi' => 'bg-emerald-50 text-emerald-600',
+    'ditolak' => 'bg-rose-50 text-rose-600',
+    'klaim_berhasil' => 'bg-blue-50 text-royal',
+];
+?>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 mb-6">
     <?php foreach ($counts as $k => $v): ?>
-        <div class="card stat">
-            <div>
-                <span class="stat-label"><?= e($statLabels[$k] ?? $k) ?></span>
-                <strong><?= (int) $v ?></strong>
+        <div class="rounded-xl border border-slate-200/90 bg-white p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-muted"><?= e($statLabels[$k] ?? $k) ?></span>
+                <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg <?= $statIconBg[$k] ?? 'bg-slate-100 text-navy' ?>" aria-hidden="true">
+                    <?php if ($k === 'total'): ?>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+                    <?php elseif ($k === 'menunggu'): ?>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <?php elseif ($k === 'terverifikasi'): ?>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <?php elseif ($k === 'ditolak'): ?>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    <?php else: ?>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    <?php endif; ?>
+                </span>
             </div>
-            <span class="stat-icon <?= $statIconMap[$k] ?? 'brand' ?>" aria-hidden="true">
-                <?php if ($k === 'total'): ?>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
-                <?php elseif ($k === 'menunggu'): ?>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <?php elseif ($k === 'terverifikasi'): ?>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                <?php elseif ($k === 'ditolak'): ?>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                <?php else: ?>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <?php endif; ?>
-            </span>
+            <div>
+                <div class="text-2xl font-bold tracking-tight text-navy tabular-nums"><?= (int) $v ?></div>
+                <p class="text-xs text-muted mt-1 mb-0"><?= e($statSubtitles[$k] ?? '') ?></p>
+            </div>
         </div>
     <?php endforeach; ?>
 </div>
 
-<div class="admin-insights-grid">
-    <section class="card admin-widget">
-        <div class="admin-widget-head">
-            <h2>Distribusi Status Laporan</h2>
-            <a href="admin.php?bagian=laporan">Kelola Laporan</a>
+<div class="grid grid-cols-1 gap-5 lg:grid-cols-2 mb-8">
+    <section class="rounded-xl border border-slate-200/90 bg-white p-5">
+        <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-base font-semibold text-navy m-0">Distribusi Status Laporan</h2>
+            <a href="admin.php?bagian=laporan" class="text-xs font-semibold text-royal hover:underline">Kelola Laporan</a>
         </div>
-        <div class="dist-list">
-            <div class="dist-item">
-                <div class="dist-meta"><span>Terverifikasi (Selesai &amp; Aktif)</span><strong><?= $dashSummary['aktif_pct'] ?>% (<?= $dashSummary['aktif'] ?>)</strong></div>
-                <div class="dist-track"><div class="dist-bar green" style="width:<?= $dashSummary['aktif_pct'] ?>%"></div></div>
+        <div class="space-y-4">
+            <div>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-muted font-medium">Terverifikasi (Selesai &amp; Aktif)</span>
+                    <strong class="text-ink tabular-nums"><?= $dashSummary['aktif_pct'] ?>% (<?= $dashSummary['aktif'] ?>)</strong>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-emerald-600" style="width:<?= $dashSummary['aktif_pct'] ?>%"></div></div>
             </div>
-            <div class="dist-item">
-                <div class="dist-meta"><span>Ditolak / Duplikat</span><strong><?= $dashSummary['ditolak_pct'] ?>% (<?= $dashSummary['ditolak'] ?>)</strong></div>
-                <div class="dist-track"><div class="dist-bar red" style="width:<?= $dashSummary['ditolak_pct'] ?>%"></div></div>
+            <div>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-muted font-medium">Ditolak / Duplikat</span>
+                    <strong class="text-ink tabular-nums"><?= $dashSummary['ditolak_pct'] ?>% (<?= $dashSummary['ditolak'] ?>)</strong>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-rose-600" style="width:<?= $dashSummary['ditolak_pct'] ?>%"></div></div>
             </div>
-            <div class="dist-item">
-                <div class="dist-meta"><span>Menunggu Verifikasi</span><strong><?= $dashSummary['menunggu_pct'] ?>% (<?= $dashSummary['menunggu'] ?>)</strong></div>
-                <div class="dist-track"><div class="dist-bar amber" style="width:<?= $dashSummary['menunggu_pct'] ?>%"></div></div>
+            <div>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-muted font-medium">Menunggu Verifikasi</span>
+                    <strong class="text-ink tabular-nums"><?= $dashSummary['menunggu_pct'] ?>% (<?= $dashSummary['menunggu'] ?>)</strong>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-amber-500" style="width:<?= $dashSummary['menunggu_pct'] ?>%"></div></div>
             </div>
         </div>
-        <div class="dist-summary-boxes">
-            <div class="dist-summary-box">
-                <span>Ringkasan Laporan</span>
-                <strong><?= $dashSummary['temuan_pct'] ?>% Temuan &bull; <?= $dashSummary['hilang_pct'] ?>% Hilang</strong>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-100">
+            <div class="rounded-lg bg-slate-50 px-3.5 py-2.5">
+                <span class="block text-[11px] font-medium text-muted">Ringkasan Laporan</span>
+                <strong class="text-xs font-semibold text-ink tabular-nums"><?= $dashSummary['temuan_pct'] ?>% Temuan &bull; <?= $dashSummary['hilang_pct'] ?>% Hilang</strong>
             </div>
-            <div class="dist-summary-box">
-                <span>Ringkasan Klaim</span>
-                <strong><?= $dashSummary['klaim_menunggu'] ?> Menunggu &bull; <?= $dashSummary['klaim_disetujui'] ?> Disetujui</strong>
+            <div class="rounded-lg bg-slate-50 px-3.5 py-2.5">
+                <span class="block text-[11px] font-medium text-muted">Ringkasan Klaim</span>
+                <strong class="text-xs font-semibold text-ink tabular-nums"><?= $dashSummary['klaim_menunggu'] ?> Menunggu &bull; <?= $dashSummary['klaim_disetujui'] ?> Disetujui</strong>
             </div>
         </div>
     </section>
 
-    <section class="card admin-widget">
-        <div class="admin-widget-head">
-            <h2>Aktivitas Terbaru</h2>
-            <a href="admin.php?bagian=klaim">Lihat Klaim</a>
+    <section class="rounded-xl border border-slate-200/90 bg-white p-5">
+        <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-base font-semibold text-navy m-0">Aktivitas Terbaru</h2>
+            <a href="admin.php?bagian=klaim" class="text-xs font-semibold text-royal hover:underline">Lihat Klaim</a>
         </div>
-        <ul class="activity-list">
+        <ul class="divide-y divide-slate-100 list-none p-0 m-0">
             <?php foreach ($recentActivities as $act): ?>
                 <?php
-                $dotClass = $act['status'] === 'menunggu' ? 'amber' : ($act['status'] === 'ditolak' ? 'red' : ($act['status'] === 'diklaim' ? 'blue' : 'green'));
+                $dotBg = $act['status'] === 'menunggu' ? 'bg-amber-500' : ($act['status'] === 'ditolak' ? 'bg-rose-600' : ($act['status'] === 'diklaim' ? 'bg-royal' : 'bg-emerald-600'));
                 $prefix = $act['tipe'] === 'klaim' ? 'Pengajuan klaim:' : 'Laporan:';
                 ?>
-                <li>
-                    <span class="activity-dot <?= $dotClass ?>" aria-hidden="true"></span>
-                    <div>
-                        <a href="report_detail.php?id=<?= (int) $act['ref_id'] ?>"><strong><?= $prefix ?> <?= e($act['title']) ?></strong></a>
-                        <small class="muted">Oleh <?= e($act['actor']) ?> &bull; <?= e(ucfirst($act['status'])) ?> &bull; <?= e(format_tanggal($act['waktu'])) ?></small>
+                <li class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full <?= $dotBg ?>" aria-hidden="true"></span>
+                    <div class="min-w-0 flex-1">
+                        <a href="report_detail.php?id=<?= (int) $act['ref_id'] ?>" class="block text-sm font-medium text-ink hover:text-royal truncate"><?= $prefix ?> <?= e($act['title']) ?></a>
+                        <small class="block text-xs text-muted mt-0.5">Oleh <?= e($act['actor']) ?> &bull; <?= e(ucfirst($act['status'])) ?> &bull; <?= e(format_tanggal($act['waktu'])) ?></small>
                     </div>
                 </li>
             <?php endforeach; ?>
             <?php if (!$recentActivities): ?>
-                <li class="muted">Belum ada aktivitas terbaru.</li>
+                <li class="py-6 text-center text-sm text-muted">Belum ada aktivitas terbaru.</li>
             <?php endif; ?>
         </ul>
     </section>
@@ -276,60 +309,63 @@ require 'includes/header.php';
 <?php endif; ?>
 
 <?php if ($adminSection === 'dashboard' || $adminSection === 'laporan'): ?>
-<div class="section-head" id="laporan">
-    <h2><?= $adminSection === 'laporan' ? 'Kelola Laporan Barang' : 'Verifikasi Laporan' ?></h2>
-    <span class="count-pill"><?= $totalReportsList ?> total</span>
-</div>
-<div class="table-wrap">
-    <table>
-        <thead>
-            <tr>
-                <th>Barang</th>
-                <th>Pelapor</th>
-                <th>Jenis</th>
-                <th>Status</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($reports as $r): ?>
-                <tr>
-                    <td>
-                        <strong><a href="report_detail.php?id=<?= (int) $r['id'] ?>"><?= e($r['judul']) ?></a></strong><br>
-                        <small class="muted"><?= e($r['nama_kategori']) ?> &middot; <?= e($r['lokasi']) ?></small>
-                    </td>
-                    <td><?= e($r['pelapor']) ?></td>
-                    <td><span class="tag <?= $r['jenis'] === 'ditemukan' ? 'green' : 'orange' ?>"><?= $r['jenis'] === 'hilang' ? 'Hilang' : 'Ditemukan' ?></span></td>
-                    <td><span class="badge <?= status_badge_class($r['status']) ?>"><?= e(ucfirst($r['status'])) ?></span></td>
-                    <td>
-                        <?php if ($r['status'] === 'menunggu'): ?>
-                            <form method="post" class="inline-actions">
-                                <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
-                                <input type="hidden" name="action" value="report">
-                                <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
-                                <button class="btn btn-sm" name="status" value="terverifikasi">Verifikasi</button>
-                                <button class="btn-danger" name="status" value="ditolak">Tolak</button>
-                            </form>
-                        <?php elseif ($r['status'] === 'diklaim'): ?>
-                            <form method="post" class="inline-actions">
-                                <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
-                                <input type="hidden" name="action" value="report">
-                                <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
-                                <button class="btn btn-sm" name="status" value="selesai">Tandai Selesai</button>
-                            </form>
-                        <?php else: ?>
-                            <span class="muted">&mdash;</span>
-                        <?php endif; ?>
-                    </td>
+<div class="mb-8" id="laporan">
+    <div class="flex items-center justify-between gap-3 mb-3">
+        <h2 class="text-base font-semibold text-navy m-0"><?= $adminSection === 'laporan' ? 'Kelola Laporan Barang' : 'Verifikasi Laporan' ?></h2>
+        <span class="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 tabular-nums"><?= $totalReportsList ?> total</span>
+    </div>
+    <div class="rounded-xl border border-slate-200/90 bg-white overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+            <thead>
+                <tr class="border-b border-slate-200/80 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <th class="px-4 py-3">Barang</th>
+                    <th class="px-4 py-3">Pelapor</th>
+                    <th class="px-4 py-3">Jenis</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
-            <?php endforeach; ?>
-            <?php if (!$reports): ?>
-                <tr>
-                    <td colspan="5" class="muted" style="text-align:center;padding:24px;">Belum ada laporan masuk.</td>
-                </tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                <?php foreach ($reports as $r): ?>
+                    <tr class="hover:bg-slate-50/60 transition-colors">
+                        <td class="px-4 py-3.5">
+                            <a href="report_detail.php?id=<?= (int) $r['id'] ?>" class="font-semibold text-ink hover:text-royal"><?= e($r['judul']) ?></a>
+                            <div class="text-xs text-muted mt-0.5"><?= e($r['nama_kategori']) ?> &middot; <?= e($r['lokasi']) ?></div>
+                        </td>
+                        <td class="px-4 py-3.5 text-ink"><?= e($r['pelapor']) ?></td>
+                        <td class="px-4 py-3.5"><span class="tag <?= $r['jenis'] === 'ditemukan' ? 'green' : 'orange' ?>"><?= $r['jenis'] === 'hilang' ? 'Hilang' : 'Ditemukan' ?></span></td>
+                        <td class="px-4 py-3.5"><span class="badge <?= status_badge_class($r['status']) ?>"><?= e(ucfirst($r['status'])) ?></span></td>
+                        <td class="px-4 py-3.5">
+                            <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                                <a class="btn-secondary" href="report_detail.php?id=<?= (int) $r['id'] ?>">Detail</a>
+                                <?php if ($r['status'] === 'menunggu'): ?>
+                                    <form method="post" class="inline-flex items-center gap-1.5">
+                                        <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
+                                        <input type="hidden" name="action" value="report">
+                                        <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
+                                        <button class="btn btn-sm" name="status" value="terverifikasi">Verifikasi</button>
+                                        <button class="btn-danger" name="status" value="ditolak">Tolak</button>
+                                    </form>
+                                <?php elseif ($r['status'] === 'diklaim'): ?>
+                                    <form method="post" class="inline-flex items-center gap-1.5">
+                                        <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
+                                        <input type="hidden" name="action" value="report">
+                                        <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
+                                        <button class="btn btn-sm" name="status" value="selesai">Tandai Selesai</button>
+                                    </form>
+                                <?php endif; ?>
+                            </div>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                <?php if (!$reports): ?>
+                    <tr>
+                        <td colspan="5" class="px-4 py-8 text-center text-sm text-muted">Belum ada laporan masuk.</td>
+                    </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
 </div>
 <?php if ($adminSection === 'laporan' && $reportPages > 1): ?>
     <nav class="pagination" aria-label="Navigasi halaman laporan">
